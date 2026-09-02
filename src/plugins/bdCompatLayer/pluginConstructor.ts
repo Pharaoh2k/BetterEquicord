@@ -526,7 +526,9 @@ function runPluginCode(pluginCode: string, filename: string, pluginName: string)
     const module: { filename: string; exports: unknown; } = { filename, exports: {} };
     const { folder } = getGlobalApi().Plugins;
     const discordNative = window.DiscordNative ??= {};
-    Object.defineProperty(discordNative, "clipboard", { configurable: true, get: () => window.BdCompatLayer.fakeClipboard });
+    // Keep a real clipboard bridge if Discord already provides one; only fall back to the fake.
+    if (!Object.prototype.hasOwnProperty.call(discordNative, "clipboard"))
+        Object.defineProperty(discordNative, "clipboard", { configurable: true, get: () => window.BdCompatLayer.fakeClipboard });
     const createWrapper = new Function(
         "global",
         "process",
