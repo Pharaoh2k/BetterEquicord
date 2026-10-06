@@ -301,7 +301,7 @@ export default definePlugin({
                             backend: ZenFsDom.WebStorage, storage: Vencord.Util.localStorage,
                         };
                     }
-                    ZenFs.configureSingle(target.browserFSSetting).then(
+                    return ZenFs.configureSingle(target.browserFSSetting).then(
                         async () => {
                             if (target.client && target.client instanceof zen.RealFSClient) await target.client.ready;
                             ReImplementationObject.fs = wrapFsWithRealFsSupport(ZenFs.fs);
@@ -312,7 +312,7 @@ export default definePlugin({
                         }
                     );
                 })
-                .catch(err => compat_logger.error("Failed to load the virtual file system (ZenFS):", err));
+                .catch(err => compat_logger.error("Failed to set up the virtual filesystem; BetterDiscord plugins will not load:", err));
         }
         const windowBdCompatLayer = {
             FSUtils,
