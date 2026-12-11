@@ -6,7 +6,11 @@
     "author": "BetterEquicord",
     "homepage_url": "https://github.com/Pharaoh2k/BetterEquicord",
     "icons": {
-        "128": "icon.png"
+        "16": "icons/icon-16.png",
+        "32": "icons/icon-32.png",
+        "48": "icons/icon-48.png",
+        "128": "icons/icon-128.png",
+        "256": "icons/icon-256.png"
     },
     "permissions": [
         "webRequest",
@@ -44,6 +48,9 @@
                 "required": ["none"],
                 "optional": ["authenticationInfo", "locationInfo"]
             }
+        },
+        "gecko_android": {
+            "strict_min_version": "142.0"
         }
     }
 }
