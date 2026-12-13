@@ -275,7 +275,7 @@ export default definePlugin({
             });
         }
         else {
-            loadZenFs(proxyUrl)
+            loadZenFs()
                 .then(() => {
                     const zen = globalThis.ZenFS_Aquire();
                     const ZenFs = zen.zenfs;

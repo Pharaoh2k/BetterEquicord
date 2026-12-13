@@ -128,3 +128,8 @@
 - Monaco's TypeScript worker is split (lib .d.ts text moved to tsLibs.js) to stay under Mozilla's 5 MB parse limit; every editor feature is kept
 - .github/workflows/sign-firefox.yml signs the Firefox build as an unlisted add-on and publishes it with an update manifest for automatic updates
 - Correction to the 2026-11-12 entry: Monaco loads as the AMD build of monaco-editor 0.52.2, not 0.57.0 +esm
+
+*** 2026-12-13: Fixes from GoProSlowYo's fork (goproslowyo/BetterEquicord, local-bd-compat-fixes)
+- ZenFS loads straight from jsDelivr instead of through the CORS proxy, which now answers 429 and left fs unset, so no BD plugins loaded on desktop or in the userscript; a failed download or filesystem setup is now logged
+- Plugins see Discord's own DiscordNative.clipboard when the client provides one, and fall back to the fake clipboard otherwise
+- fileSystemViewer.tsx: reloading a plugin goes through BdApi.Plugins.reload, so the old copy leaves GeneratedPlugins and its enabled state and file signature are kept

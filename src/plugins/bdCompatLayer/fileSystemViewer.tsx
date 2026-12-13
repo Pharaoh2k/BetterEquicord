@@ -29,7 +29,6 @@ import { Span } from "@components/Span";
 import SettingsPlugin from "@plugins/_core/settings";
 import { classNameFactory } from "@utils/css";
 import { ModalRoot as LegacyModalRoot, ModalSize, openModal } from "@utils/modal";
-import { Plugin } from "@utils/types";
 import type { RenderModalProps } from "@vencord/discord-types";
 import { findByPropsLazy } from "@webpack";
 import { Parser, React, ScrollerThin, TabBar, TextInput, Tooltip, useEffect, useMemo, useReducer, useRef, useState } from "@webpack/common";
@@ -45,7 +44,6 @@ const hljs: {
 import { getMonacoBase } from "./bdVendor";
 import { PLUGIN_NAME } from "./constants";
 import { getGlobalApi } from "./fakeBdApi";
-import { addCustomPlugin, convertPlugin } from "./pluginConstructor";
 import { compat_logger, FSUtils, readdirPromise, reloadCompatLayer, reloadPluginsSelectively, ZIPUtils } from "./utils";
 
 interface FileNode {
@@ -355,40 +353,10 @@ function getExpandedFolderIcon(): string {
 function getCollapsedFolderIcon(): string {
     return FOLDER_ICON_COLLAPSED;
 }
-async function reloadPlugin(path: string) {
-    const p = pathLib();
-    if (!p) {
-        compat_logger.error("Cannot reload plugin: path module unavailable");
-        return;
-    }
-
-    const dir = p.dirname(path);
-    const filename = p.basename(path);
-
-    if (!filename.endsWith(".plugin.js")) {
-        compat_logger.warn("Not a BD plugin:", path);
-        return;
-    }
-
-    const plugin = getGlobalApi()
-        .Plugins.getAll()
-        .find(
-            (pl: any) =>
-                pl.sourcePath === dir &&
-                pl.filename === filename
-        );
-
-    if (!plugin) {
-        compat_logger.warn("Plugin not found:", filename);
-        return;
-    }
-
-    try {
-        await getGlobalApi().Plugins.reload(plugin.name);
-        compat_logger.info("Reloaded plugin:", plugin.name);
-    } catch (e) {
-        compat_logger.error("Failed to reload plugin:", plugin.name, e);
-    }
+function reloadPlugin(path: string) {
+    const { Plugins } = getGlobalApi();
+    const plugin = Plugins.getAll().find(pl => `${pl.sourcePath}/${pl.filename}` === path);
+    if (plugin) Plugins.reload(plugin.name);
 }
 /** ---------- Component ---------- */
 function FileSystemTab() {

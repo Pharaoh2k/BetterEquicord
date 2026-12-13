@@ -78,11 +78,10 @@ export async function loadNobleHashes(): Promise<NobleHashes> {
 }
 
 /** Loads the ZenFS build, which defines globalThis.ZenFS_Aquire */
-export async function loadZenFs(_corsProxyUrl: string) {
+export async function loadZenFs() {
     if (IS_EXTENSION) {
         await loadScript(await bundledUrl("zenfs.js"));
     } else {
-        // jsDelivr sends CORS headers itself, so the proxy is skipped; a rate-limited proxy left fs unset
         const url = `https://cdn.jsdelivr.net/gh/LosersUnited/ZenFS-builds@${ZENFS_BUILD_HASH}/bin/bundle.js`;
         const res = await fetch(url);
         if (!res.ok) throw new Error(`ZenFS download failed: HTTP ${res.status}`);
