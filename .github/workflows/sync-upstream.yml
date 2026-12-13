@@ -43,6 +43,17 @@ jobs:
                     fi
                   fi
 
+            # "-X ours" can keep our side of a hunk upstream changed, leaving a tree that no longer builds.
+            # Build the merge here so a broken one fails this job instead of reaching main.
+            - name: Setup PNPM
+              uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+              with:
+                  runtime: node@v24
+                  require-lockfile: true
+
+            - name: Check that the merged tree builds
+              run: pnpm buildWebStandalone && pnpm buildStandalone
+
             - name: Push back to my fork using the PAT
               env:
                   PAT: ${{ secrets.UPSTREAM_SYNC_PAT }}
