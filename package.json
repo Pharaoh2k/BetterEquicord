@@ -1,6 +1,6 @@
 {
     "name": "equicord",
-    "version": "1.15.23.0",
+    "version": "1.15.23.2",
     "private": "true",
     "description": "The other cutest Discord client mod",
     "homepage": "https://github.com/Equicord/Equicord#readme",
@@ -92,5 +92,5 @@
     "engines": {
         "node": ">=22"
     },
-    "packageManager": "pnpm@12.29.0"
+    "packageManager": "pnpm@12.31.0"
 }
